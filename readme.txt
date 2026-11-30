@@ -4,7 +4,7 @@ Tags: marketplace, feed, comparison, e-commerce, Portugal
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.6
+Stable tag: 5.7
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -146,7 +146,7 @@ Sure. Go to [GlotPress](https://translate.wordpress.org/projects/wp-plugins/feed
 
 == Changelog ==
 
-= TBA =
+= 5.7 - 2026-11-30 =
 * [FIX] On a site where the settings were never saved, the feed now uses the Marketplace mode the settings screen shows
 * [FIX] The settings page opens by itself only when you activate the plugin alone in the WordPress admin. Activating it with WP-CLI no longer cancels the next WP-CLI plugin command
 * [DEV] The `kuantokusta_render_products_feed_end` action now runs once, at the end of the feed, instead of after each simple product
