@@ -38,6 +38,7 @@ In addition to all you can do with the free plugin, the [paid add-on](https://wb
 * Default values for Brand, Express shipping cost, Minimum preparation time, Minimum delivery time, and Maximum and Minimum delivery time on express shipping;
 * Product-level options for Express shipping cost, Minimum preparation time, Minimum delivery time, Maximum and Minimum delivery time on express shipping, and Brand SKU;
 * Variation-level EAN/UPC and Brand SKU/MPN;
+* Product-level description only for KuantoKusta, instead of the product description;
 * Append variation description to the product title;
 * Get EAN/UPC from the WooCommerce “unique identifier” product field (default since WooCommerce 9.2 - our field before that), any taxonomy, or any custom field (for integration with other plugins);
 * Get Brand from the WooCommerce taxonomy (default since WooCommerce 9.6 - our field before that), any taxonomy, any custom field (for integration with other plugins), or from the default brand settings field;
