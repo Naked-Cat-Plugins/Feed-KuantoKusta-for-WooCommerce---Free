@@ -22,10 +22,14 @@ This plugin was developed in partnership with KuantoKusta and it’s the WooComm
 
 * Price comparison and Marketplace modes;
 * Choose product types to include in the feed;
-* Include product variations;
+* Variable products: send only the base product (with the lowest price) or each variation, with the variation description (or its SKU, or its ID) added to its title;
+* Get the description from the full product description (or the short description, or the title, when it is empty) or from the short description;
+* Prices sent with VAT, and the main product category with its parent categories (for example “Home > Kitchen > Pans”);
 * Default values for stock, shipping cost, maximum preparation time, and maximum delivery time;
 * Product-level options to hide from feed, shipping cost, maximum preparation time and maximum delivery time (EAN/UPC comes from the WooCommerce GTIN field);
-* One photo per product;
+* One photo per product (variations without their own photo, SKU or weight send the product’s);
+* Feed pagination for large catalogs;
+* The feed is sent with no-cache headers, so caching plugins and servers do not serve an old copy to KuantoKusta;
 * Developer hooks;
 * Minimal technical support (bug fixing only);
 
@@ -83,11 +87,31 @@ In addition to all you can do with the free plugin, the [paid add-on](https://wb
 = I need some modifications to my feed structure or data. Is it possible? =
 
 The plugin has a large number of WordPress hooks you can use to manipulate which products are included in the feed, which fields are shown on the feed, and even manipulate the content of each field.
+
+Every field and its filter is listed in the documentation section of WooCommerce > Settings > KuantoKusta. Besides those, the feed has:
+
+* `kuantokusta_query_args` to change which products are queried, and `kuantokusta_product_node_show` / `kuantokusta_variation_node_show` to leave a product or variation out;
+* the `kuantokusta_render_products_feed_start` and `kuantokusta_render_products_feed_end` actions, at the start and the end of the feed, and `kuantokusta_render_product_feed_product` for each product;
+* `kuantokusta_prettify_xml`, returning `true` to indent the XML;
+* the `KK_IS_FEED` constant, defined while the feed is generated.
 If you are not comfortable with development, you can [hire us](https://nakedcatplugins.com/product/custom-development/?utm_source=wordpress.org&utm_medium=link&utm_campaign=kk_woocommerce_plugin) to make the customization for you.
+
+= What is my feed address? =
+
+It is shown on WooCommerce > Settings > KuantoKusta, and it is usually `https://yoursite.com/feed/kuantokusta/`. For large catalogs, KuantoKusta can read it in pages with the `TOTAL_PRODUTOS` (products per page) and `LIMIT` (products to skip) arguments: `https://yoursite.com/feed/kuantokusta/?TOTAL_PRODUTOS=1000&LIMIT=0`, then `LIMIT=1000`, `LIMIT=2000`, and so on. The settings screen lists these addresses for your site.
+
+To check how one product is sent, add its SKU to the feed address: `https://yoursite.com/feed/kuantokusta/?sku=ABC123`.
 
 = My feed URL is returning a 404 error =
 
 Go to Settings > Permalinks > Save changes
+
+= How are variable products sent? =
+
+Choose it on WooCommerce > Settings > KuantoKusta, under “Variable products”:
+
+* **Only base variable product (with lower price)**: one entry per product, like a simple product;
+* **Each product variation**: one entry per variation, titled with the product title and the variation description, or its SKU, or its ID when it has no description, so KuantoKusta can tell the variations apart. The description sent is the product’s followed by the variation’s.
 
 = Is this plugin compatible with the WooCommerce High-Performance Order Storage? =
 
