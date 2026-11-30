@@ -1,0 +1,13 @@
+# Operative system files
+.DS_Store
+
+# Node (Playwright)
+node_modules/
+
+# PHPUnit
+.phpunit.cache/
+
+# Playwright
+/test-results/
+/playwright-report/
+specs/.auth/

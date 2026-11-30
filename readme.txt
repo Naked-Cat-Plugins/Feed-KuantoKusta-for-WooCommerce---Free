@@ -1,9 +1,9 @@
 === Feed KuantoKusta for WooCommerce - Free ===
 Contributors: nakedcatplugins, webdados 
 Tags: marketplace, feed, comparison, e-commerce, Portugal
-Requires at least: 6.2
-Tested up to: 7.0
-Requires PHP: 7.2
+Requires at least: 6.9
+Tested up to: 7.2
+Requires PHP: 7.4
 Stable tag: 5.6
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -123,6 +123,8 @@ Sure. Go to [GlotPress](https://translate.wordpress.org/projects/wp-plugins/feed
 
 = TBA =
 * [FIX] The settings page opens by itself only when you activate the plugin alone in the WordPress admin. Activating it with WP-CLI no longer cancels the next WP-CLI plugin command
+* [DEV] Requires WordPress 6.9, WooCommerce 10.6, and PHP 7.4
+* [DEV] Tested up to WordPress 7.2-RC3-65782 and WooCommerce 11.3.1
 
 = 5.6 - 2026-08-03 =
 * [DEV] Bundled ifthenpay suggestion module updated

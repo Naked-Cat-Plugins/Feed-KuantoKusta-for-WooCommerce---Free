@@ -7,6 +7,8 @@
 	<!-- Exclude paths. -->
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/.phpunit.cache/*</exclude-pattern>
+	<exclude-pattern>*/test-results/*</exclude-pattern>
 
 	<!-- Only scan PHP files. -->
 	<arg name="extensions" value="php"/>
@@ -23,10 +25,12 @@
 	<!-- Enable colors in report. -->
 	<arg name="colors"/>
 
-	<config name="minimum_supported_wp_version" value="6.2"/>
+	<config name="minimum_supported_wp_version" value="6.9"/>
+	<config name="minimum_wp_version" value="6.9"/>
+	<config name="testVersion" value="7.4-"/>
 
 	<!-- PHPCompatibilityWP -->
-	<!--<rule ref="PHPCompatibilityWP"/>-->
+	<rule ref="PHPCompatibilityWP"/>
 	<!-- WordPress Coding Standards -->
 	<rule ref="WordPress">
 		<!-- Ignore the need @package tag on the file comments + full stop at the end of comments -->
@@ -37,6 +41,11 @@
 		<exclude name="WordPress.PHP.YodaConditions.NotYoda"/>
 		<!-- Query Monitor -->
 		<exclude name="WordPress.NamingConventions.ValidHookName.UseUnderscores"/>
+	</rule>
+
+	<!-- PHPUnit test classes are named after the class (FeedTest.php), as PHPUnit expects -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>/tests/*</exclude-pattern>
 	</rule>
 
 	<!-- Textdomain -->

@@ -400,21 +400,9 @@ final class WC_Feed_KuantoKusta {
 					)
 				);
 				// EAN - It should be by variation... - It is on the Pro Add-on
-				if (
-					version_compare( WC_VERSION, '9.2', '<' )
-					||
-					(
-						version_compare( WC_VERSION, '9.2', '>=' )
-						&&
-						empty( $product->get_global_unique_id() )
-						&&
-						! empty( $product->get_meta( '_kuantokusta_ean' ) )
-					)
-				) {
-					$ean_description = '';
-					if ( version_compare( WC_VERSION, '9.2', '>=' ) ) {
-						$ean_description = '<span style="color: red">' . esc_html__( 'The EAN / UPC should now be set on the WooCommerce “GTIN, UPC, EAN or ISBN” field on the Inventory tab - once you fill that field, this one will be removed', 'feed-kuantokusta-for-woocommerce' ) . '</span>';
-					}
+				// Our old field is only shown while it still holds a value and the WooCommerce GTIN field is empty
+				if ( empty( $product->get_global_unique_id() ) && ! empty( $product->get_meta( '_kuantokusta_ean' ) ) ) {
+					$ean_description = '<span style="color: red">' . esc_html__( 'The EAN / UPC should now be set on the WooCommerce “GTIN, UPC, EAN or ISBN” field on the Inventory tab - once you fill that field, this one will be removed', 'feed-kuantokusta-for-woocommerce' ) . '</span>';
 					woocommerce_wp_text_input(
 						array(
 							'id'          => '_kuantokusta_ean',
@@ -549,7 +537,7 @@ final class WC_Feed_KuantoKusta {
 		$meta['_kuantokusta_hide'] = ! empty( $_POST['_kuantokusta_hide'] ) ? sanitize_text_field( wp_unslash( $_POST['_kuantokusta_hide'] ) ) : '';
 		// EAN
 		$meta['_kuantokusta_ean'] = ! empty( $_POST['_kuantokusta_ean'] ) ? sanitize_text_field( wp_unslash( $_POST['_kuantokusta_ean'] ) ) : '';
-		if ( version_compare( WC_VERSION, '9.2', '>=' ) && ! empty( $_POST['_global_unique_id'] ) ) {
+		if ( ! empty( $_POST['_global_unique_id'] ) ) {
 			// If the core field is filled in, remove ours from the database
 			unset( $meta['_kuantokusta_ean'] );
 			$product->delete_meta_data( '_kuantokusta_ean' );
@@ -1255,11 +1243,9 @@ final class WC_Feed_KuantoKusta {
 	 * @return string The product EAN.
 	 */
 	public function get_product_ean( $product ) {
-		if ( version_compare( WC_VERSION, '9.2', '>=' ) ) {
-			$ean = $product->get_global_unique_id();
-			if ( ! empty( trim( $ean ) ) ) {
-				return trim( $ean );
-			}
+		$ean = $product->get_global_unique_id();
+		if ( ! empty( trim( $ean ) ) ) {
+			return trim( $ean );
 		}
 		return $product->get_meta( '_kuantokusta_ean' );
 	}

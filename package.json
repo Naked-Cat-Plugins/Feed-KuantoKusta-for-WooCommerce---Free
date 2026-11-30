@@ -1,0 +1,12 @@
+{
+	"name": "feed-kuantokusta-for-woocommerce",
+	"private": true,
+	"author": "Naked Cat Plugins (by Webdados)",
+	"license": "GPL-3.0-or-later",
+	"scripts": {
+		"test:e2e": "~/.claude/skills/nakedcat-plugin-tests/bin/run-tests.sh . --e2e"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.61.0"
+	}
+}

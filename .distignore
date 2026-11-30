@@ -19,3 +19,13 @@
 *.assets*
 *.wordpress-org*
 *composer.json*
+
+# Tests (run with the shared nakedcat-plugin-tests library)
+*.claude*
+phpunit.xml.dist
+tests
+.phpunit.cache
+playwright.config.js
+specs
+test-results
+playwright-report

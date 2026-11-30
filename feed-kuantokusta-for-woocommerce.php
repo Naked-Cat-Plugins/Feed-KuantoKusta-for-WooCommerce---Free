@@ -8,11 +8,11 @@
  * Author URI:           https://nakedcatplugins.com
  * Text Domain:          feed-kuantokusta-for-woocommerce
  * Domain Path:          /languages
- * Requires at least:    6.2
- * Tested up to:         7.0
- * Requires PHP:         7.2
- * WC requires at least: 8.0
- * WC tested up to:      10.8
+ * Requires at least:    6.9
+ * Tested up to:         7.2
+ * Requires PHP:         7.4
+ * WC requires at least: 10.6
+ * WC tested up to:      11.3
  * Requires Plugins:     woocommerce
  **/
 
@@ -22,6 +22,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
+/* The lowest WooCommerce version this plugin runs on: the check and the notice both use it */
+define( 'KUANTOKUSTA_FREE_REQUIRED_WC', '10.6' );
+
+/**
+ * Whether WooCommerce is active and recent enough for the plugin to load.
+ *
+ * @param string|null $wc_version The WooCommerce version to check, the installed one when null.
+ * @return bool
+ */
+function fkkwc_woocommerce_ok( $wc_version = null ) {
+	if ( null === $wc_version ) {
+		if ( ! class_exists( 'WooCommerce' ) || ! defined( 'WC_VERSION' ) ) {
+			return false;
+		}
+		$wc_version = WC_VERSION;
+	}
+	return version_compare( $wc_version, KUANTOKUSTA_FREE_REQUIRED_WC, '>=' );
+}
+
 /**
  * Initialize the plugin.
  * Our own order class and the main classes.
@@ -29,7 +48,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return void
  */
 function fkkwc_init() {
-	if ( class_exists( 'WooCommerce' ) && version_compare( WC_VERSION, '8.0', '>=' ) ) { // We check again because WooCommerce could have "died"
+	if ( fkkwc_woocommerce_ok() ) { // We check again because WooCommerce could have "died"
 		define( 'KUANTOKUSTA_FREE_PLUGIN_FILE', __FILE__ );
 		require_once __DIR__ . '/includes/class-wc-feed-kuantokusta.php';
 		$GLOBALS['WC_Feed_KuantoKusta'] = WC_Feed_KuantoKusta();
@@ -115,12 +134,20 @@ if ( ! defined( 'NAKEDCAT_RECOMMEND_IFTHENPAY' ) ) {
  * @return void
  */
 function fkkwc_admin_notices_woocommerce_not_active() {
+	// Only for those who can do something about it
+	if ( ! current_user_can( 'activate_plugins' ) ) {
+		return;
+	}
 	?>
 	<div class="notice notice-error is-dismissible">
 		<p>
 			<?php
 			echo wp_kses_post(
-				__( '<strong>Feed KuantoKusta for WooCommerce</strong> is installed and active but <strong>WooCommerce (8.0 or above)</strong> is not.', 'feed-kuantokusta-for-woocommerce' )
+				sprintf(
+					/* translators: %s: minimum WooCommerce version */
+					__( '<strong>Feed KuantoKusta for WooCommerce</strong> is installed and active but <strong>WooCommerce (%s or above)</strong> is not.', 'feed-kuantokusta-for-woocommerce' ),
+					KUANTOKUSTA_FREE_REQUIRED_WC
+				)
 			);
 			?>
 		</p>
@@ -153,10 +180,8 @@ function fkkwc_admin_notices_pro_incompatible() {
 add_action(
 	'before_woocommerce_init',
 	function () {
-		if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
-			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
-			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
-		}
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
 	}
 );
 
