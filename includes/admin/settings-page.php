@@ -489,22 +489,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 						),
 						'desc'      => __( 'Filter on the product variation description.', 'feed-kuantokusta-for-woocommerce' ) . ' ' . __( 'If "Include each product variation" is choosen.', 'feed-kuantokusta-for-woocommerce' ),
 					),
-					'kuantokusta_product_node_default_brand' => array(
-						'arguments' => array(
-							'$brand',
-							'$product',
-							'$product_type',
-						),
-						'desc'      => __( 'Filter on the product brand.', 'feed-kuantokusta-for-woocommerce' ),
-					),
-					'kuantokusta_product_node_variation_brand' => array(
-						'arguments' => array(
-							'$brand',
-							'$product',
-							'$variation',
-						),
-						'desc'      => __( 'Filter on the product variation brand.', 'feed-kuantokusta-for-woocommerce' ) . ' ' . __( 'If "Include each product variation" is choosen.', 'feed-kuantokusta-for-woocommerce' ),
-					),
 					'kuantokusta_product_node_default_ean' => array(
 						'arguments' => array(
 							'$ean',

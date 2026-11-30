@@ -122,7 +122,10 @@ Sure. Go to [GlotPress](https://translate.wordpress.org/projects/wp-plugins/feed
 == Changelog ==
 
 = TBA =
+* [FIX] On a site where the settings were never saved, the feed now uses the Marketplace mode the settings screen shows
 * [FIX] The settings page opens by itself only when you activate the plugin alone in the WordPress admin. Activating it with WP-CLI no longer cancels the next WP-CLI plugin command
+* [DEV] The `kuantokusta_render_products_feed_end` action now runs once, at the end of the feed, instead of after each simple product
+* [DEV] The in-page documentation no longer lists the brand filters, which only the PRO add-on runs (and documents)
 * [DEV] Requires WordPress 6.9, WooCommerce 10.6, and PHP 7.4
 * [DEV] Tested up to WordPress 7.2-RC3-65782 and WooCommerce 11.3.1
 

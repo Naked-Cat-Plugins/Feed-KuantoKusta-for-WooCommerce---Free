@@ -96,7 +96,9 @@ final class WC_Feed_KuantoKusta {
 		// Vars
 		$this->out_link_utm = '?utm_source=' . rawurlencode( esc_url( home_url( '/' ) ) ) . '&amp;utm_medium=link&amp;utm_campaign=kk_woocommerce_plugin';
 		// Mode
-		$this->mode = get_option( $this->id . '_plugin_mode' ) !== '' ? get_option( $this->id . '_plugin_mode' ) : 'comparison';
+		// Mode: Marketplace when never saved, as the settings screen shows it
+		$mode       = get_option( $this->id . '_plugin_mode' );
+		$this->mode = in_array( $mode, array( 'marketplace', 'comparison' ), true ) ? $mode : 'marketplace';
 		// Settings
 		$temp = $this->get_settings();
 		foreach ( $temp as $key => $value ) {
@@ -148,6 +150,7 @@ final class WC_Feed_KuantoKusta {
 				'desc'     => __( 'Are you using KuantoKusta in Price comparison or Marketplace mode?', 'feed-kuantokusta-for-woocommerce' ),
 				'desc_tip' => true,
 				'id_'      => 'plugin_mode',
+				'default'  => 'marketplace',
 				'options'  => array(
 					'marketplace' => __( 'Marketplace or DUO', 'feed-kuantokusta-for-woocommerce' ),
 					'comparison'  => __( 'Price comparison', 'feed-kuantokusta-for-woocommerce' ),
@@ -664,6 +667,7 @@ final class WC_Feed_KuantoKusta {
 
 </products>
 		<?php
+		do_action( 'kuantokusta_render_products_feed_end' );
 		// This is XML, so we cannot escape it
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 		$xml_string = ob_get_clean();
@@ -833,7 +837,6 @@ final class WC_Feed_KuantoKusta {
 		?>
 	</product>
 		<?php
-		do_action( 'kuantokusta_render_products_feed_end' );
 		return ob_get_clean();
 	}
 

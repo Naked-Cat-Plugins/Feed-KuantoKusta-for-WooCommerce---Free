@@ -100,6 +100,10 @@ class SettingsTest extends KK_TestCase {
 		}
 		$this->assertStringContainsString( esc_url( get_feed_link( 'kuantokusta' ) ), $html );
 		$this->assertStringContainsString( 'kuantokusta_product_node_default_xml_fields', $html );
+		// The brand filters run only in the PRO add-on, which documents them itself
+		if ( ! self::pro_active() ) {
+			$this->assertStringNotContainsString( 'kuantokusta_product_node_default_brand', $html );
+		}
 		$this->assertStringContainsString( 'KuantoKusta settings (' . $this->kk->version . ')', $html );
 	}
 

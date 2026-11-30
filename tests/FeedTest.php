@@ -582,15 +582,22 @@ class FeedTest extends KK_TestCase {
 	}
 
 	/**
-	 * The feed's own actions run.
+	 * The feed's own actions run: start and end once per feed, around every product.
 	 */
 	public function test_actions() {
 		$product = $this->kk_product( 10 );
+		$other   = $this->kk_product( 12 );
 		$seen    = array();
 		$this->add_test_filter(
 			'kuantokusta_render_products_feed_start',
 			function () use ( &$seen ) {
 				$seen[] = 'start';
+			}
+		);
+		$this->add_test_filter(
+			'kuantokusta_render_products_feed_end',
+			function () use ( &$seen ) {
+				$seen[] = 'end';
 			}
 		);
 		$this->add_test_filter(
@@ -600,6 +607,21 @@ class FeedTest extends KK_TestCase {
 			}
 		);
 		$this->render_feed();
-		$this->assertSame( array( 'start', $product->get_id() ), $seen );
+		$this->assertSame( 'start', $seen[0] );
+		$this->assertSame( 'end', end( $seen ) );
+		$this->assertCount( 4, $seen, 'Start, each product, end: ' . implode( ', ', $seen ) );
+		$this->assertContains( $product->get_id(), $seen );
+		$this->assertContains( $other->get_id(), $seen );
+	}
+
+	/**
+	 * A site that never saved the settings uses Marketplace mode, the one the settings screen shows.
+	 */
+	public function test_mode_when_never_saved() {
+		$this->set_kk( 'plugin_mode', 'comparison' );
+		delete_option( self::PREFIX . 'plugin_mode' );
+		$this->kk->init_settings();
+		$this->assertSame( 'marketplace', $this->kk->mode );
+		$this->assertSame( 'marketplace', $this->node( $this->kk_product( 10 )->get_id() )['mode'] );
 	}
 }
